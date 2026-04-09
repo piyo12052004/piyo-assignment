@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beam Analysis Plot</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <form>
@@ -92,10 +93,29 @@
             var deflectionData      = beamAnalysis.getDeflection(beam, floatVal('w'), stringVal('condition'));
             var bendingMomentData   = beamAnalysis.getBendingMoment(beam, floatVal('w'), stringVal('condition'));
             var shearForceData      = beamAnalysis.getShearForce(beam, floatVal('w'), stringVal('condition'));
+            const condition = stringVal('condition');
 
-            plotter.deflection.plot(deflectionData);
-            plotter.shearForce.plot(shearForceData);
-            plotter.bendingMoment.plot(bendingMomentData);
+            // plotter.deflection.plot(deflectionData);
+            // plotter.shearForce.plot(shearForceData);
+            // plotter.bendingMoment.plot(bendingMomentData);
+           
+            plotter.deflection.plot({
+                ...deflectionData,
+                condition: condition,
+                type: 'deflection'
+            });
+
+            plotter.shearForce.plot({
+                ...shearForceData,
+                condition: condition,
+                type: 'shear'
+            });
+
+            plotter.bendingMoment.plot({
+                ...bendingMomentData,
+                condition: condition,
+                type: 'moment'
+            });
         });
     </script>
 </body>
