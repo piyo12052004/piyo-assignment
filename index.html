@@ -4,10 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Layup Drawer</title>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+    
+        #playground {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+
 </head>
 <body>
-    <canvas width="500" height="800" id="playground"></canvas>
-
+    <canvas id="playground" ></canvas>
     <script src="js/layup-drawer.js"></script>
     <script>
         var cltLayup = {
@@ -52,7 +66,19 @@
         var playground = document.getElementById('playground');
 
         layupDrawer.init(playground);
+
+        function resizeCanvas() {
+            playground.width = window.innerWidth;
+            playground.height = window.innerHeight;
+        }
+
+        resizeCanvas();
         layupDrawer.drawLayup(cltLayup);
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            layupDrawer.drawLayup(cltLayup);
+        });
     </script>
 </body>
 </html>
