@@ -1,0 +1,28 @@
+{
+  "name": "piyo-assignment",
+  "version": "1.0.0",
+  "description": "* Clone or fork this repository. * Create a new branch, `assignment`, for your work. * Invite @ikhsan017 to be a collaborator.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/piyo12052004/piyo-assignment.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/piyo12052004/piyo-assignment/issues"
+  },
+  "homepage": "https://github.com/piyo12052004/piyo-assignment#readme",
+  "dependencies": {
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "vite": "^8.0.8"
+  }
+}
